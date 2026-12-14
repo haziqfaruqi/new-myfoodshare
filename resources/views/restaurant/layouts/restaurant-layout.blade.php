@@ -99,8 +99,9 @@
             animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
         }
     </style>
+    @include('partials.foodshare-style')
 </head>
-<body class="bg-zinc-50 text-zinc-900 flex h-screen overflow-hidden">
+<body class="mf-portal bg-zinc-50 text-zinc-900 flex h-screen overflow-hidden">
     <!-- Mobile Sidebar Overlay -->
     <div id="restaurant-sidebar-overlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
 

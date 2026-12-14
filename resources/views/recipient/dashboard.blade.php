@@ -3,12 +3,12 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<div class="mf-recipient-content flex flex-col">
 
     <!-- Welcome & Key Actions -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 p-6 md:p-8 pb-4">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Dashboard</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Pickup overview</h1>
             <p class="text-sm text-zinc-500 mt-1">Manage your pickups and discover food nearby.</p>
         </div>
         <div class="flex gap-3">
@@ -21,63 +21,20 @@
         </div>
     </div>
 
-    <!-- Stats Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 px-6 md:px-8 pb-4">
-        <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Active Matches</span>
-                <div class="p-1.5 bg-emerald-50 rounded-lg">
-                    <i data-lucide="link" class="w-4 h-4 text-emerald-600"></i>
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-zinc-900">{{ $stats['active_matches'] }}</span>
-                <span class="text-xs font-medium text-zinc-500">Pickups today</span>
-            </div>
-        </div>
-
-        <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Meals Recovered</span>
-                <div class="p-1.5 bg-orange-50 rounded-lg">
-                    <i data-lucide="utensils" class="w-4 h-4 text-orange-600"></i>
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-zinc-900">{{ $stats['completed_pickups'] }}</span>
-                <span class="text-xs font-medium text-emerald-600">+5 this week</span>
-            </div>
-        </div>
-
-        <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Est. Money Saved</span>
-                <div class="p-1.5 bg-green-50 rounded-lg">
-                    <i data-lucide="dollar-sign" class="w-4 h-4 text-green-600"></i>
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-zinc-900">RM{{ $stats['total_food_received'] * 50 }}</span>
-                <span class="text-xs font-medium text-zinc-500">Total value</span>
-            </div>
-        </div>
-
-        <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Pending Approval</span>
-                <div class="p-1.5 bg-amber-50 rounded-lg">
-                    <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-bold text-zinc-900">{{ $stats['pending_requests'] }}</span>
-                <span class="text-xs font-medium text-zinc-500">Requests sent</span>
-            </div>
-        </div>
+    <div class="mx-6 md:mx-8 mb-4">
+        @include('partials.foodshare-kpis', [
+            'label' => 'Recipient activity',
+            'metrics' => [
+                ['Active matches', $stats['active_matches'], null],
+                ['Completed pickups', $stats['completed_pickups'], null],
+                ['Estimated savings', 'RM'.($stats['total_food_received'] * 50), 'Total value'],
+                ['Pending approval', $stats['pending_requests'], 'Requests sent'],
+            ],
+        ])
     </div>
 
     <!-- Main Grid Layout -->
-    <div class="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 md:px-8 pb-6 overflow-hidden">
+    <div class="mf-recipient-grid grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 md:px-8 pb-6">
         <!-- Left Column: Food Listings (Scrollable) -->
         <div class="lg:col-span-2 space-y-4 flex flex-col h-full">
             <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-zinc-200 shadow-sm">

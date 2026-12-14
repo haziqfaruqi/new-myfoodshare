@@ -1,5 +1,5 @@
 <!-- Header -->
-<header class="h-16 border-b border-zinc-200 bg-white/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between px-6">
+<header class="mf-topbar h-16 border-b border-zinc-200 sticky top-0 z-10 flex items-center justify-between px-6">
     <button onclick="toggleSidebar()" class="md:hidden flex items-center gap-2 text-zinc-600 hover:text-zinc-900 transition-colors">
         <i data-lucide="menu" class="w-5 h-5"></i>
         <span class="font-semibold text-zinc-900">MyFoodshare</span>
@@ -11,20 +11,20 @@
         <span class="text-zinc-900 font-medium">@yield('title', 'Dashboard')</span>
     </div>
 
-    <div class="flex items-center gap-4">
-        <div class="flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full text-xs font-medium border border-blue-100">
-            <i data-lucide="truck" class="w-3 h-3"></i>
+    <div class="flex items-center gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 bg-blue-50 text-blue-700 whitespace-nowrap px-2 sm:px-3 py-1.5 rounded-full text-xs font-medium border border-blue-100">
+            <i data-lucide="truck" class="w-3 h-3 hidden sm:inline"></i>
             Vehicle Active
         </div>
         <!-- Notification Bell with Dropdown -->
         <div class="relative" id="notification-dropdown">
-            <button onclick="toggleNotificationDropdown()" class="relative text-zinc-500 hover:text-zinc-900 transition-colors">
-                <i data-lucide="bell" class="w-5 h-5"></i>
+            <button type="button" onclick="toggleNotificationDropdown()" aria-label="Notifications" aria-expanded="false" aria-controls="notification-menu" class="mf-bell relative text-zinc-500 hover:text-zinc-900 transition-colors">
+                <i data-lucide="bell" class="mf-bell-icon w-5 h-5"></i>
                 <span id="pending-count" class="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 rounded-full border-2 border-white text-[10px] font-bold text-white flex items-center justify-center">0</span>
             </button>
 
             <!-- Notification Dropdown Menu -->
-            <div id="notification-menu" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden">
+            <div id="notification-menu" class="mf-bell-panel hidden fixed inset-x-3 top-14 sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden">
                 <div class="px-4 py-3 border-b border-zinc-100 bg-zinc-50">
                     <h3 class="text-sm font-semibold text-zinc-900">Notifications</h3>
                 </div>
@@ -44,10 +44,11 @@
             </div>
         </div>
         <a href="{{ route('logout') }}"
-           class="px-3 py-1.5 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors"
+           aria-label="Log out"
+           class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors"
            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            <i data-lucide="log-out" class="w-4 h-4 inline mr-1"></i>
-            Logout
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Log out</span>
         </a>
         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
             @csrf

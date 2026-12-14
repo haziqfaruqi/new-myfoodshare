@@ -64,8 +64,9 @@
             animation: pulse 2s infinite;
         }
     </style>
+    @include('partials.foodshare-style')
 </head>
-<body class="bg-zinc-50 text-zinc-900 flex h-screen overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
+<body class="mf-portal bg-zinc-50 text-zinc-900 flex h-screen overflow-hidden selection:bg-emerald-100 selection:text-emerald-900">
     <!-- Notification Toast Container -->
     <div id="notification-container" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 

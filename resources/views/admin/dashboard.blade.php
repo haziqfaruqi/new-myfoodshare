@@ -19,60 +19,20 @@
         <div class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl font-semibold tracking-tight text-zinc-900">Dashboard</h1>
-                    <p class="text-sm text-zinc-500 mt-1">Manage listings, track impact, and help the community.</p>
+                    <h1 class="text-2xl font-semibold tracking-tight text-zinc-900">Admin overview</h1>
+                    <p class="text-sm text-zinc-500 mt-1">Review listings, account approvals and pickup activity.</p>
                 </div>
               </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Stat Card 1 -->
-                    <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-zinc-500 uppercase">Active Listings</span>
-                            <i data-lucide="package" class="w-4 h-4 text-emerald-600"></i>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-semibold tracking-tight text-zinc-900">{{ $stats['active_listings'] ?? 0 }}</span>
-                            <span class="text-xs font-medium text-emerald-600">+{{ $stats['listings_today'] ?? 0 }} today</span>
-                        </div>
-                    </div>
-
-                    <!-- Stat Card 2 -->
-                    <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-zinc-500 uppercase">Matches Found</span>
-                            <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-semibold tracking-tight text-zinc-900">{{ $stats['matches_total'] ?? 0 }}</span>
-                            <span class="text-xs font-medium text-zinc-500">Lifetime</span>
-                        </div>
-                    </div>
-
-                    <!-- Stat Card 3 -->
-                    <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-zinc-500 uppercase">Pending Users</span>
-                            <i data-lucide="users" class="w-4 h-4 text-orange-600"></i>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-semibold tracking-tight text-zinc-900">{{ $stats['pending_users'] ?? 0 }}</span>
-                            <span class="text-xs font-medium text-zinc-500">Awaiting approval</span>
-                        </div>
-                    </div>
-
-                    <!-- Stat Card 4 -->
-                    <div class="p-4 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-medium text-zinc-500 uppercase">Total Listings</span>
-                            <i data-lucide="archive" class="w-4 h-4 text-purple-600"></i>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-semibold tracking-tight text-zinc-900">{{ $stats['total_food_listings'] ?? 0 }}</span>
-                            <span class="text-xs font-medium text-zinc-500">All time</span>
-                        </div>
-                    </div>
-                </div>
+                @include('partials.foodshare-kpis', [
+                    'label' => 'Platform activity',
+                    'metrics' => [
+                        ['Active listings', $stats['active_listings'] ?? 0, ($stats['listings_today'] ?? 0).' added today'],
+                        ['Matches found', $stats['matches_total'] ?? 0, 'All time'],
+                        ['Pending users', $stats['pending_users'] ?? 0, 'Awaiting approval'],
+                        ['Total listings', $stats['total_food_listings'] ?? 0, 'All time'],
+                    ],
+                ])
             </div>
 
             <!-- Two Column Layout -->
@@ -83,8 +43,8 @@
                     <div class="flex items-center justify-between">
                         <h2 class="text-lg font-medium text-zinc-900">Food Listings Pending Approval</h2>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-medium text-zinc-500">Sort by:</span>
-                            <select class="bg-transparent text-xs font-medium text-zinc-900 border-none focus:ring-0 cursor-pointer pr-6">
+                            <span class="text-[13px] font-medium text-zinc-500">Sort by:</span>
+                            <select class="bg-transparent text-[13px] font-medium text-zinc-900 border-none focus:ring-0 cursor-pointer pr-6">
                                 <option>Latest</option>
                                 <option>Expiry (Soonest)</option>
                                 <option>Quantity</option>
@@ -99,7 +59,7 @@
                                     <div class="h-32 bg-zinc-100 relative overflow-hidden">
                                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10"></div>
                                         @if($listing->images && count($listing->images) > 0)
-                                            <img src="{{ Storage::url($listing->images[0]) }}" alt="{{ $listing->food_name }}" class="w-full h-full object-cover">
+                                            <img src="{{ Storage::url($listing->images[0]) }}" alt="{{ $listing->food_name }}" class="w-full h-full object-cover" loading="lazy" onerror="this.hidden = true">
                                         @else
                                             <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
                                         @endif
@@ -107,31 +67,31 @@
                                             <span class="text-white font-medium text-sm">{{ $listing->food_name }}</span>
                                             <span class="text-zinc-200 text-xs">{{ ucfirst($listing->category) }}</span>
                                         </div>
-                                        <span class="absolute top-3 right-3 z-20 bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide">PENDING</span>
+                                        <span class="absolute top-3 right-3 z-20 bg-amber-100 text-amber-900 text-[13px] font-medium px-2 py-0.5 rounded-full">Pending</span>
                                     </div>
                                     <div class="p-4">
                                         <div class="flex justify-between items-start mb-2">
                                             <div>
-                                                <p class="text-xs text-zinc-500 flex items-center gap-1">
+                                                <p class="text-[13px] text-zinc-500 flex items-center gap-1">
                                                     <i data-lucide="map-pin" class="w-3 h-3"></i> {{ $listing->pickup_location }}
                                                 </p>
                                             </div>
-                                            <div class="flex items-center gap-1 text-xs font-medium text-orange-600 bg-orange-50 px-2 py-0.5 rounded">
+                                            <div class="flex items-center gap-1 text-[13px] font-medium text-orange-800 bg-orange-50 px-2 py-0.5 rounded">
                                                 <i data-lucide="clock" class="w-3 h-3"></i>
                                                 Exp: {{ $listing->expiry_date?->format('M d') }}
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-2 mb-4">
-                                            <div class="w-5 h-5 rounded-full bg-zinc-200 flex items-center justify-center text-[10px] font-bold text-zinc-600">
+                                            <div class="w-5 h-5 rounded-full bg-zinc-200 flex items-center justify-center text-[13px] font-bold text-zinc-600">
                                                 {{ substr($listing->restaurantProfile->restaurant_name ?? $listing->creator->name, 0, 2) }}
                                             </div>
-                                            <span class="text-xs text-zinc-600">
+                                            <span class="text-[13px] text-zinc-600">
                                                 {{ $listing->restaurantProfile->restaurant_name ?? $listing->creator->name }} •
                                                 {{ $listing->quantity }} {{ $listing->unit }}
                                             </span>
                                         </div>
                                         <div class="flex gap-2">
-                                            <a href="{{ route('admin.food-listings') }}" class="flex-1 py-2 bg-amber-500 hover:bg-amber-400 text-white text-sm font-medium rounded-lg transition-colors text-center">
+                                            <a href="{{ route('admin.food-listings') }}" class="flex-1 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium rounded-lg transition-colors text-center">
                                                 Review
                                             </a>
                                             <a href="{{ route('admin.food-listings.show', $listing->id) }}" class="flex-1 py-2 bg-white border border-zinc-200 text-zinc-900 text-sm font-medium rounded-lg hover:border-emerald-500 hover:text-emerald-600 transition-colors text-center">
@@ -164,13 +124,13 @@
                                         @if($index < $recentActivity->count() - 1)
                                             <div class="absolute left-[11px] top-8 bottom-[-16px] w-[1px] bg-zinc-100"></div>
                                         @endif
-                                        <div class="w-6 h-6 rounded-full bg-{{ $activity['color'] ?? 'zinc' }}-50 border border-{{ $activity['color'] ?? 'zinc' }}-100 flex items-center justify-center shrink-0 z-10">
+                                        <div class="w-6 h-6 flex items-center justify-center shrink-0 z-10">
                                             <i data-lucide="{{ $activity['icon'] ?? 'activity' }}" class="w-3 h-3 text-{{ $activity['color'] ?? 'zinc' }}-600"></i>
                                         </div>
                                         <div>
-                                            <p class="text-xs text-zinc-900 font-medium">{{ $activity['title'] ?? 'Activity' }}</p>
-                                            <p class="text-[10px] text-zinc-500">{{ $activity['description'] ?? '' }}</p>
-                                            <p class="text-[10px] text-zinc-400 mt-0.5">{{ $activity['time'] ?? '' }}</p>
+                                            <p class="text-[13px] text-zinc-900 font-medium">{{ $activity['title'] ?? 'Activity' }}</p>
+                                            <p class="text-[13px] text-zinc-500">{{ $activity['description'] ?? '' }}</p>
+                                            <p class="text-[13px] text-zinc-600 mt-0.5">{{ $activity['time'] ?? '' }}</p>
                                         </div>
                                     </div>
                                 @endforeach
@@ -178,10 +138,10 @@
                         @else
                             <div class="text-center py-6">
                                 <i data-lucide="activity" class="w-8 h-8 text-zinc-300 mx-auto mb-2"></i>
-                                <p class="text-xs text-zinc-500">No recent activity</p>
+                                <p class="text-[13px] text-zinc-500">No recent activity</p>
                             </div>
                         @endif
-                        <a href="{{ route('admin.dashboard') }}" class="w-full mt-4 text-xs font-medium text-zinc-500 hover:text-zinc-900 border-t border-zinc-100 pt-3 block text-center">
+                        <a href="{{ route('admin.dashboard') }}" class="w-full mt-4 text-[13px] font-medium text-zinc-500 hover:text-zinc-900 border-t border-zinc-100 pt-3 block text-center">
                             Refresh Dashboard
                         </a>
                     </div>
@@ -193,7 +153,7 @@
             <div class="pt-2">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-base font-medium text-zinc-900">Pending User Approvals</h3>
-                    <a href="{{ route('admin.user-approvals') }}" class="text-xs text-emerald-600 font-medium hover:underline">Manage All</a>
+                    <a href="{{ route('admin.user-approvals') }}" class="text-[13px] text-emerald-800 font-medium hover:underline">Manage All</a>
                 </div>
                 @if(isset($pendingUsers) && $pendingUsers->count() > 0)
                     <div class="bg-white border border-zinc-200 rounded-xl overflow-hidden shadow-sm">
@@ -213,30 +173,30 @@
                                         <tr class="hover:bg-zinc-50/50 transition-colors">
                                             <td class="px-6 py-3">
                                                 <div class="flex items-center gap-3">
-                                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-zinc-100 to-zinc-200 flex items-center justify-center text-xs font-bold text-zinc-600">
+                                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-zinc-100 to-zinc-200 flex items-center justify-center text-[13px] font-bold text-zinc-600">
                                                         {{ strtoupper(substr($pendingUser->name, 0, 1)) }}
                                                     </div>
                                                     <div>
                                                         <p class="font-medium text-zinc-900">{{ $pendingUser->name }}</p>
                                                         @if($pendingUser->restaurant_name)
-                                                            <p class="text-xs text-zinc-500">{{ $pendingUser->restaurant_name }}</p>
+                                                            <p class="text-[13px] text-zinc-500">{{ $pendingUser->restaurant_name }}</p>
                                                         @elseif($pendingUser->organization_name)
-                                                            <p class="text-xs text-zinc-500">{{ $pendingUser->organization_name }}</p>
+                                                            <p class="text-[13px] text-zinc-500">{{ $pendingUser->organization_name }}</p>
                                                         @endif
                                                     </div>
                                                 </div>
                                             </td>
                                             <td class="px-6 py-3">
                                                 @if($pendingUser->role === 'restaurant_owner')
-                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-orange-50 text-orange-700 border border-orange-200">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[13px] font-medium bg-orange-50 text-orange-700 border border-orange-200">
                                                         Restaurant
                                                     </span>
                                                 @elseif($pendingUser->role === 'recipient')
-                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[13px] font-medium bg-blue-50 text-blue-700 border border-blue-200">
                                                         Recipient
                                                     </span>
                                                 @else
-                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-50 text-gray-700 border border-gray-200">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[13px] font-medium bg-gray-50 text-gray-700 border border-gray-200">
                                                         {{ $pendingUser->role }}
                                                     </span>
                                                 @endif
@@ -245,7 +205,7 @@
                                                 <div class="text-zinc-600">
                                                     <p class="text-zinc-900">{{ $pendingUser->email }}</p>
                                                     @if($pendingUser->phone)
-                                                        <p class="text-xs text-zinc-500">{{ $pendingUser->phone }}</p>
+                                                        <p class="text-[13px] text-zinc-500">{{ $pendingUser->phone }}</p>
                                                     @endif
                                                 </div>
                                             </td>
@@ -282,7 +242,7 @@
         </div>
 
         <footer class="mt-12 mb-4 text-center">
-            <p class="text-xs text-zinc-400">© 2024 MyFoodshare Platform. Reducing waste, feeding communities.</p>
+            <p class="text-[13px] text-zinc-600">&copy; {{ now()->year }} MyFoodshare</p>
         </footer>
 
     </div>

@@ -1,54 +1,17 @@
 @extends('layouts.app')
 
+@section('title', 'Recipient registration | MyFoodshare')
+
 @section('content')
 <!-- Restaurant Registration Enhanced UI -->
-<div class="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-zinc-50">
-    <!-- Header -->
-    <header class="bg-white/80 backdrop-blur-md border-b border-emerald-100/50 sticky top-0 z-50">
-        <div class="px-4 sm:px-6 lg:px-8 w-full">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center gap-3">
-                    @php
-                        $logo = \App\Models\Setting::get('site_logo');
-                    @endphp
-                    @if($logo)
-                        <img src="{{ asset($logo) }}" alt="Logo" class="h-10 w-auto object-contain">
-                    @else
-                        <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center">
-                            <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
-                        </div>
-                    @endif
-                    <div>
-                        <h1 class="text-xl font-bold text-gray-900">MyFoodshare</h1>
-                        <p class="text-xs text-emerald-600 font-medium">Recipient Partner Portal</p>
-                    </div>
-                </div>
-                <nav class="hidden md:flex items-center gap-6 text-sm">
-                    <a href="{{ route('home') }}" class="text-gray-600 hover:text-emerald-600 transition-colors">Home</a>
-                    <a href="#" class="text-emerald-600 font-medium">Register</a>
-                    <a href="{{ route('login') }}" class="text-gray-600 hover:text-emerald-600 transition-colors">Login</a>
-                </nav>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+<div class="mf-registration min-h-screen">
+    @include('partials.foodshare-account-header')
 
     <!-- Hero Section -->
     <div class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-transparent to-emerald-500/5"></div>
         <div class="px-4 sm:px-6 lg:px-8 py-12 w-full">
-            <div class="text-center mb-12">
-                <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-                    Recipient Registration
-                </div>
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">
-                    Help Us Fight Hunger in Your Community
-                </h2>
+            <div class="mf-register-intro text-center mb-12">
+                <h1 class="mb-4">Recipient registration</h1>
                 <p class="text-xl text-gray-600 max-w-2xl mx-auto">
                     Access food donations to support those in need. Join our network of caring organizations making a real difference.
                 </p>
@@ -97,8 +60,8 @@
 
     <!-- Registration Form -->
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 px-8 py-6">
+        <div class="bg-white rounded-lg overflow-hidden">
+            <div class="mf-form-panel px-8 py-6">
                 <h3 class="text-2xl font-bold text-white">Recipient Registration</h3>
                 <p class="text-emerald-100 mt-1">Complete your profile to start receiving food donations</p>
             </div>
@@ -533,7 +496,7 @@
                 <!-- Form Actions -->
                 <div class="mt-8 flex flex-col sm:flex-row gap-4">
                     <button type="submit"
-                            class="flex-1 flex justify-center items-center py-3 px-6 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-medium rounded-lg hover:from-emerald-700 hover:to-emerald-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-200">
+                            class="flex-1 flex justify-center items-center py-3 px-6 mf-form-action text-white font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-200">
                         <i data-lucide="heart-handshake" class="w-4 h-4 mr-2"></i>
                         Register Recipient Account
                     </button>

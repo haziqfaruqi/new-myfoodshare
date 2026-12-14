@@ -43,7 +43,7 @@
 @endphp
 
 <!-- Admin Header -->
-<header class="bg-white border-b border-zinc-200 h-16 flex items-center px-6">
+<header class="mf-topbar bg-white border-b border-zinc-200 h-16 flex items-center px-6">
     <div class="flex items-center justify-between w-full">
         <div class="flex items-center gap-4">
             <button class="md:hidden p-2 rounded-lg hover:bg-zinc-100" onclick="toggleSidebar()">
@@ -69,13 +69,13 @@
             </div>
             <!-- Notification Bell with Dropdown -->
             <div class="relative" id="admin-notification-dropdown">
-                <button onclick="toggleAdminNotificationDropdown()" class="relative text-zinc-500 hover:text-zinc-900 transition-colors" title="Notifications">
-                    <i data-lucide="bell" class="w-5 h-5"></i>
+                <button type="button" onclick="toggleAdminNotificationDropdown()" aria-label="Notifications" aria-expanded="false" aria-controls="admin-notification-menu" class="mf-bell relative text-zinc-500 hover:text-zinc-900 transition-colors" title="Notifications">
+                    <i data-lucide="bell" class="mf-bell-icon w-5 h-5"></i>
                     <span id="admin-notification-count" class="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 rounded-full border-2 border-white text-[10px] font-bold text-white flex items-center justify-center hidden">0</span>
                 </button>
 
                 <!-- Notification Dropdown Menu -->
-                <div id="admin-notification-menu" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden z-50">
+                <div id="admin-notification-menu" class="mf-bell-panel hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-zinc-200 overflow-hidden z-50">
                     <div class="px-4 py-3 border-b border-zinc-100 bg-zinc-50">
                         <h3 class="text-sm font-semibold text-zinc-900">Notifications</h3>
                     </div>

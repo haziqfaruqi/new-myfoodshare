@@ -1,54 +1,17 @@
 @extends('layouts.app')
 
+@section('title', 'Restaurant registration | MyFoodshare')
+
 @section('content')
 <!-- Restaurant Registration Enhanced UI -->
-<div class="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-zinc-50">
-    <!-- Header -->
-    <header class="bg-white/80 backdrop-blur-md border-b border-emerald-100/50 sticky top-0 z-50">
-        <div class="px-4 sm:px-6 lg:px-8 w-full">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center gap-3">
-                    @php
-                        $logo = \App\Models\Setting::get('site_logo');
-                    @endphp
-                    @if($logo)
-                        <img src="{{ asset($logo) }}" alt="Logo" class="h-10 w-auto object-contain">
-                    @else
-                        <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center">
-                            <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
-                        </div>
-                    @endif
-                    <div>
-                        <h1 class="text-xl font-bold text-gray-900">MyFoodshare</h1>
-                        <p class="text-xs text-emerald-600 font-medium">Restaurant Partner Portal</p>
-                    </div>
-                </div>
-                <nav class="hidden md:flex items-center gap-6 text-sm">
-                    <a href="{{ route('home') }}" class="text-gray-600 hover:text-emerald-600 transition-colors">Home</a>
-                    <a href="#" class="text-emerald-600 font-medium">Register</a>
-                    <a href="{{ route('login') }}" class="text-gray-600 hover:text-emerald-600 transition-colors">Login</a>
-                </nav>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600 hover:bg-gray-100">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+<div class="mf-registration min-h-screen">
+    @include('partials.foodshare-account-header')
 
     <!-- Hero Section -->
     <div class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-transparent to-emerald-500/5"></div>
         <div class="px-4 sm:px-6 lg:px-8 py-12 w-full">
-            <div class="text-center mb-12">
-                <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                    <i data-lucide="store" class="w-4 h-4"></i>
-                    Restaurant Partner Registration
-                </div>
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">
-                    Join the Movement Against Food Waste
-                </h2>
+            <div class="mf-register-intro text-center mb-12">
+                <h1 class="mb-4">Restaurant registration</h1>
                 <p class="text-xl text-gray-600 max-w-2xl mx-auto">
                     Connect surplus food with those in need. Reduce waste, save costs, and make a positive impact on your community.
                 </p>
@@ -72,9 +35,9 @@
 
     <!-- Registration Form -->
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-white rounded-lg overflow-hidden">
             <!-- Progress Steps -->
-            <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 px-6 py-4">
+            <div class="mf-form-panel px-6 py-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <div class="flex items-center gap-2">
@@ -369,7 +332,7 @@
                     <!-- Submit Button -->
                     <div class="flex flex-col sm:flex-row gap-4 pt-6">
                         <button type="submit"
-                                class="flex-1 px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg hover:from-emerald-700 hover:to-emerald-800 focus:ring-4 focus:ring-emerald-500/20 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                                class="flex-1 px-6 py-3 mf-form-action text-white font-semibold rounded-lg focus:ring-4 focus:ring-emerald-500/20 transition-all transform hover:-translate-y-0.5">
                             <span class="flex items-center justify-center gap-2">
                                 <i data-lucide="check-circle" class="w-5 h-5"></i>
                                 Register Restaurant Account
@@ -433,12 +396,6 @@
 
     // Initialize Lucide Icons
     lucide.createIcons();
-
-    // Mobile menu toggle
-    document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
-        // Simple mobile menu functionality
-        alert('Mobile menu would open here');
-    });
 
     // Location Picker Map
     let map;

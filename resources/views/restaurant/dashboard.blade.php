@@ -11,8 +11,8 @@
                 <!-- Welcome Section -->
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
-                        <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Good Evening, {{ auth()->user()->restaurant_name ?? auth()->user()->restaurantProfile?->restaurant_name ?? 'Restaurant' }}!</h1>
-                        <p class="text-sm text-zinc-500 mt-1">Here's what's happening with your donations today.</p>
+                        <h1 class="text-2xl font-bold tracking-tight text-zinc-900">Donation overview</h1>
+                        <p class="text-sm text-zinc-500 mt-1">{{ auth()->user()->restaurant_name ?? auth()->user()->restaurantProfile?->restaurant_name ?? 'Restaurant' }}</p>
                     </div>
                     <div class="flex gap-3">
                          {{-- <button onclick="document.getElementById('pickup-modal').classList.remove('hidden')" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-zinc-200 shadow-sm rounded-lg text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-all">
@@ -26,60 +26,15 @@
                     </div>
                 </div>
 
-                <!-- Stats Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="p-5 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Active Listings</span>
-                            <div class="p-2 bg-emerald-50 rounded-lg">
-                                <i data-lucide="package" class="w-4 h-4 text-emerald-600"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-bold text-zinc-900">{{ $stats['active_listings'] }}</span>
-                            <span class="text-xs font-medium text-emerald-600">Currently available</span>
-                        </div>
-                    </div>
-
-                    <div class="p-5 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Pending Approval</span>
-                            <div class="p-2 bg-amber-50 rounded-lg">
-                                <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-bold text-zinc-900">{{ $stats['pending_approval'] }}</span>
-                            <span class="text-xs font-medium text-amber-600">Awaiting admin review</span>
-                        </div>
-                    </div>
-
-                    <div class="p-5 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Pending Pickups</span>
-                            <div class="p-2 bg-blue-50 rounded-lg">
-                                <i data-lucide="truck" class="w-4 h-4 text-blue-600"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-bold text-zinc-900">{{ $stats['pending_pickups'] }}</span>
-                            <span class="text-xs font-medium text-blue-600">Scheduled pickups</span>
-                        </div>
-                    </div>
-
-                    <div class="p-5 bg-white rounded-xl border border-zinc-200 shadow-sm">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Total Donations</span>
-                            <div class="p-2 bg-purple-50 rounded-lg">
-                                <i data-lucide="heart" class="w-4 h-4 text-purple-600"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span class="text-2xl font-bold text-zinc-900">{{ $stats['total_donations'] }}</span>
-                            <span class="text-xs font-medium text-purple-600">All time donations</span>
-                        </div>
-                    </div>
-                </div>
+                @include('partials.foodshare-kpis', [
+                    'label' => 'Donation activity',
+                    'metrics' => [
+                        ['Active listings', $stats['active_listings'], 'Currently available'],
+                        ['Pending approval', $stats['pending_approval'], 'Awaiting admin review'],
+                        ['Pending pickups', $stats['pending_pickups'], 'Scheduled pickups'],
+                        ['Total donations', $stats['total_donations'], 'All time'],
+                    ],
+                ])
 
                 <!-- Content Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
